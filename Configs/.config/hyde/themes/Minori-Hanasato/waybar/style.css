@@ -1,0 +1,273 @@
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  Minori Hanasato — Waybar Theme                                 ║
+   ║  Project SEKAI · MORE MORE JUMP! · Peach Idol Edition           ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+@import url("file:///home/$USER/.config/hyde/themes/shared/waybar/wallbash.css");
+
+/* ── Globals ──────────────────────────────────────────────────── */
+* {
+    font-family: "Poppins", "Font Awesome 6 Free", "Font Awesome 6 Brands", sans-serif;
+    font-size: 13px;
+    min-height: 0;
+    transition: all 0.25s ease;
+}
+
+/* ── Bar ──────────────────────────────────────────────────────── */
+window#waybar {
+    background: rgba(74, 55, 40, 0.88);
+    color: #FFF3E3;
+    border-bottom: 2px solid #F5A97F;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* ── Sections ────────────────────────────────────────────────── */
+.modules-left {
+    background: #F5A97F;
+    padding: 0 18px;
+    border-radius: 0 0 18px 0;
+    margin-right: 8px;
+    color: #4A3728;
+}
+
+.modules-center {
+    background: transparent;
+}
+
+.modules-right {
+    padding: 0 10px;
+}
+
+/* ── Workspaces ──────────────────────────────────────────────── */
+#workspaces {
+    margin: 0 4px;
+}
+
+#workspaces button {
+    color: #4A3728;
+    padding: 0 10px;
+    margin: 4px 2px;
+    border-radius: 10px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    transition: all 0.2s ease;
+}
+
+#workspaces button.active {
+    background: #FFF3E3;
+    color: #F5A97F;
+    border-radius: 12px;
+    padding: 0 16px;
+    font-weight: bold;
+}
+
+#workspaces button:hover {
+    background: #FF8C42;
+    color: #FFFFFF;
+    border-radius: 12px;
+}
+
+#workspaces button.urgent {
+    background: #E85D5D;
+    color: #FFFFFF;
+    border-radius: 12px;
+}
+
+/* ── Shared module base ──────────────────────────────────────── */
+#clock,
+#battery,
+#network,
+#pulseaudio,
+#bluetooth,
+#backlight,
+#temperature,
+#cpu,
+#memory,
+#disk,
+#custom-notification,
+#custom-power,
+#custom-launcher,
+#tray,
+#mpris,
+#idle_inhibitor {
+    padding: 0 12px;
+    margin: 4px 2px;
+    border-radius: 10px;
+    color: #FFF3E3;
+}
+
+/* ── Clock ───────────────────────────────────────────────────── */
+#clock {
+    font-weight: bold;
+    background: rgba(245, 169, 127, 0.25);
+    padding: 0 18px;
+    border-radius: 14px;
+    letter-spacing: 0.04em;
+}
+
+/* ── Battery ─────────────────────────────────────────────────── */
+#battery {
+    background: rgba(124, 181, 24, 0.18);
+}
+
+#battery.charging {
+    color: #7CB518;
+}
+
+#battery.warning:not(.charging) {
+    color: #F3B33D;
+    background: rgba(243, 179, 61, 0.18);
+}
+
+#battery.critical:not(.charging) {
+    color: #E05454;
+    background: rgba(224, 84, 84, 0.18);
+    animation: blink 0.5s linear infinite alternate;
+}
+
+@keyframes blink {
+    to { color: #FFFFFF; }
+}
+
+/* ── Network ─────────────────────────────────────────────────── */
+#network {
+    background: rgba(137, 196, 225, 0.18);
+}
+
+#network.disconnected {
+    color: #E05454;
+    background: rgba(224, 84, 84, 0.18);
+}
+
+/* ── Audio ───────────────────────────────────────────────────── */
+#pulseaudio {
+    background: rgba(242, 205, 205, 0.18);
+}
+
+#pulseaudio.muted {
+    color: #8B7355;
+}
+
+/* ── Bluetooth ───────────────────────────────────────────────── */
+#bluetooth {
+    background: rgba(168, 230, 207, 0.18);
+}
+
+#bluetooth.disabled {
+    color: #8B7355;
+}
+
+#bluetooth.connected {
+    color: #A8E6CF;
+}
+
+/* ── Backlight ───────────────────────────────────────────────── */
+#backlight {
+    background: rgba(255, 140, 66, 0.18);
+}
+
+/* ── Temperature ─────────────────────────────────────────────── */
+#temperature {
+    background: rgba(242, 167, 185, 0.18);
+}
+
+#temperature.critical {
+    color: #E05454;
+    background: rgba(224, 84, 84, 0.18);
+    animation: blink 1s linear infinite alternate;
+}
+
+/* ── CPU / Memory / Disk ─────────────────────────────────────── */
+#cpu {
+    background: rgba(245, 169, 127, 0.18);
+}
+
+#memory {
+    background: rgba(242, 205, 205, 0.18);
+}
+
+#disk {
+    background: rgba(168, 230, 207, 0.18);
+}
+
+/* ── MPRIS (now playing) ─────────────────────────────────────── */
+#mpris {
+    background: rgba(242, 205, 205, 0.15);
+    font-style: italic;
+    max-width: 240px;
+}
+
+/* ── Idle Inhibitor ──────────────────────────────────────────── */
+#idle_inhibitor {
+    background: rgba(255, 243, 227, 0.12);
+}
+
+#idle_inhibitor.activated {
+    background: rgba(245, 169, 127, 0.35);
+    color: #FF8C42;
+}
+
+/* ── Tray ────────────────────────────────────────────────────── */
+#tray {
+    background: rgba(255, 243, 227, 0.10);
+    border-radius: 12px;
+    padding: 0 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: #E85D5D;
+    border-radius: 10px;
+}
+
+/* ── Custom: Launcher ────────────────────────────────────────── */
+#custom-launcher {
+    font-size: 18px;
+    padding: 0 14px;
+    color: #4A3728;
+    font-weight: bold;
+}
+
+/* ── Custom: Power ───────────────────────────────────────────── */
+#custom-power {
+    background: #E85D5D;
+    padding: 0 16px;
+    border-radius: 12px;
+    margin: 4px 2px;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+#custom-power:hover {
+    background: #c84040;
+}
+
+/* ── Custom: Notification ────────────────────────────────────── */
+#custom-notification {
+    background: rgba(245, 169, 127, 0.20);
+}
+
+#custom-notification.dnd {
+    color: #8B7355;
+}
+
+/* ── Tooltip ─────────────────────────────────────────────────── */
+tooltip {
+    background: rgba(74, 55, 40, 0.96);
+    border: 1px solid #F5A97F;
+    border-radius: 12px;
+    color: #FFF3E3;
+    padding: 6px 10px;
+}
+
+tooltip label {
+    color: #FFF3E3;
+}

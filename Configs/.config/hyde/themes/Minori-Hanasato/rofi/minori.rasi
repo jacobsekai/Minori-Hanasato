@@ -1,0 +1,139 @@
+/* ╔══════════════════════════════════════════════════════════════════╗
+   ║  Minori Hanasato — Rofi Theme                                   ║
+   ║  Idol-style application launcher                                ║
+   ╚══════════════════════════════════════════════════════════════════╝ */
+
+@import "~/.config/rofi/launchers/type-2/shared/colors.rasi"
+@import "~/.config/rofi/launchers/type-2/shared/fonts.rasi"
+
+* {
+    background-color: transparent;
+    text-color:       #4A3728;
+    font:             "Poppins 12";
+}
+
+/* ── Window ──────────────────────────────────────────────────── */
+window {
+    background-color: rgba(255, 243, 227, 0.98);
+    border-radius:    28px;
+    border:           2px solid #F5A97F;
+    padding:          24px;
+    width:            560px;
+}
+
+/* ── Main container ──────────────────────────────────────────── */
+mainbox {
+    children:  [inputbar, message, listview];
+    spacing:   16px;
+}
+
+/* ── Search bar ──────────────────────────────────────────────── */
+inputbar {
+    background-color: #F5A97F;
+    border-radius:    30px;
+    padding:          6px 6px;
+    children:         [prompt, entry];
+}
+
+prompt {
+    background-color: transparent;
+    text-color:       #4A3728;
+    padding:          10px 4px 10px 12px;
+    font:             "Poppins Bold 13";
+}
+
+entry {
+    background-color: #FFFFFF;
+    border-radius:    24px;
+    padding:          10px 14px;
+    text-color:       #4A3728;
+    placeholder:      "Let's shine together! ✨";
+    placeholder-color: #8B7355;
+}
+
+/* ── List ────────────────────────────────────────────────────── */
+listview {
+    scrollbar:    true;
+    lines:        8;
+    columns:      1;
+    fixed-height: true;
+    spacing:      4px;
+}
+
+element {
+    padding:       10px 14px;
+    border-radius: 16px;
+    margin:        1px 0;
+    orientation:   horizontal;
+    spacing:       10px;
+}
+
+element normal normal {
+    background-color: transparent;
+    text-color:       #4A3728;
+}
+
+element normal urgent {
+    background-color: rgba(232, 93, 93, 0.15);
+    text-color:       #E85D5D;
+}
+
+element normal active {
+    background-color: rgba(245, 169, 127, 0.15);
+    text-color:       #E8946A;
+}
+
+element selected normal {
+    background-color: #F2CDCD;
+    text-color:       #4A3728;
+}
+
+element selected urgent {
+    background-color: #E85D5D;
+    text-color:       #FFFFFF;
+}
+
+element selected active {
+    background-color: #F5A97F;
+    text-color:       #4A3728;
+}
+
+element:hover {
+    background-color: rgba(245, 169, 127, 0.25);
+}
+
+element-icon {
+    size:             1.4em;
+    vertical-align:   0.5;
+}
+
+element-text {
+    text-color:  inherit;
+    vertical-align: 0.5;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+scrollbar {
+    width:         6px;
+    handle-width:  6px;
+    handle-color:  #F5A97F;
+    border-radius: 10px;
+}
+
+/* ── Message / error ─────────────────────────────────────────── */
+message {
+    background-color: rgba(242, 205, 205, 0.60);
+    border-radius:    14px;
+    padding:          10px 14px;
+}
+
+textbox {
+    text-color: #4A3728;
+}
+
+error-message {
+    background-color: rgba(224, 84, 84, 0.85);
+    text-color:       #FFFFFF;
+    border-radius:    14px;
+    padding:          10px 14px;
+}

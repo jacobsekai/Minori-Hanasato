@@ -1,0 +1,22 @@
+# Minori Hanasato - Wallbash Static Colour Override
+# These values are used when wallbash cannot extract colours from the wallpaper.
+# Format: dcol_pry{1-4} = primary palette  /  dcol_txt{1-4} = text palette
+
+dcol_pry1=#FFF3E3
+dcol_pry2=#F5A97F
+dcol_pry3=#E8946A
+dcol_pry4=#FF8C42
+
+dcol_txt1=#4A3728
+dcol_txt2=#8B7355
+dcol_txt3=#F2CDCD
+dcol_txt4=#FFF3E3
+
+dcol_1xa=#F5A97F
+dcol_2xa=#F2CDCD
+dcol_3xa=#89C4E1
+dcol_4xa=#A8E6CF
+dcol_5xa=#E85D5D
+dcol_6xa=#7CB518
+dcol_7xa=#F3B33D
+dcol_8xa=#FF8C42
